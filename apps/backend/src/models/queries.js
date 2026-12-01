@@ -1,5 +1,14 @@
 const db = require('./database');
 
+async function getUser(id) {
+	const { rows } = await db.query(`
+		SELECT * FROM user_data
+		WHERE id = ${id};
+	`);
+
+	return rows;
+};
+
 async function getAllExercisesSortedByCategory() {
 	const { rows } = await db.query(`
 		SELECT e.exercise_name, c.category_name
@@ -48,6 +57,7 @@ async function createExercise(exercise_name, category) {
 };
 
 module.exports = {
+	getUser,
 	getAllExercisesSortedByCategory,
 	getCategoriesForExercise,
 };
