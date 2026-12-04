@@ -5,7 +5,8 @@ const { Client } = require('pg');
 const createTables = `
 CREATE TABLE IF NOT EXISTS user_data (
 	id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-	user_name VARCHAR ( 255 ) NOT NULL UNIQUE,
+	username VARCHAR ( 255 ) NOT NULL UNIQUE,
+	password VARCHAR ( 255 ) NOT NULL,
 	display_name VARCHAR ( 255 ),
 	created DATE NOT NULL DEFAULT CURRENT_DATE,
 	last_update DATE NOT NULL DEFAULT CURRENT_DATE
@@ -58,9 +59,6 @@ CREATE TABLE IF NOT EXISTS exercise_category (
 `;
 
 const populateTables = `
-INSERT INTO user_data (user_name, display_name)
-VALUES ('default', 'Default');
-
 INSERT INTO exercise (exercise_name)
 VALUES 
 	('Shoulder External Rotation'), 
@@ -87,16 +85,6 @@ VALUES
 	('Cardio'),
 	('Legs'),
 	('Core');
-
-INSERT INTO program (user_id, program_name)
-VALUES
-	(1, 'Upper'),
-	(1, 'Lower');
-
-INSERT INTO set (user_id, program_id, exercise_id)
-VALUES
-	(1, 1, 1), (1, 1, 2), (1, 1, 3), (1, 1, 4), (1, 1, 5), (1, 1, 6), (1, 1, 7),
-	(1, 2, 9), (1, 2, 10), (1, 2, 11), (1, 2, 12), (1, 2, 13);
 
 INSERT INTO exercise_category (exercise_id, category_id)
 VALUES

@@ -33,11 +33,14 @@ async function getCategoriesForExercise(exercise) {
 	return rows;
 };
 
-async function createUser(user_name, display_name = user_name) {
+async function createUser(username, password, displayName = username) {
 	await db.query(`
-		INSERT INTO user_data (user_name, display_name)
-		VALUES (${user_name}, ${display_name});
-	`);
+		INSERT INTO user_data (username, password, display_name)
+		VALUES ($1, $2, $3)`, [
+			username,
+			password,
+			displayName
+		]);
 	console.log(`User ${displayName} created.`);
 };
 
@@ -57,6 +60,7 @@ async function createExercise(exercise_name, category) {
 };
 
 module.exports = {
+	createUser,
 	getUser,
 	getAllExercisesSortedByCategory,
 	getCategoriesForExercise,
