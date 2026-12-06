@@ -31,8 +31,21 @@ passport.use(
 		}
 	})
 );
+passport.serializeUser((user, done) => {
+	done(null, user.id);
+});
+passport.deserializeUser(async (id, done) => {
+	try {
+		const result = await db.getUserById(id);
+		const user = result[0];
 
-router.post('/', passport.authenticate('local', { failureMessage: true, }), verifyToken, (req, res) => {
+		done(null, user);
+	} catch(err) {
+		done(err);
+	}
+});
+
+router.post('/', passport.authenticate('local', { failureMessage: true, }), (req, res) => {
 	// Need to get user as
 	// const user = {id: , username: };
 	const user = req.user;

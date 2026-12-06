@@ -11,7 +11,7 @@ async function getUserById(id) {
 async function getUserByUsername(username) {
 	const { rows } = await db.query(`
 		SELECT * FROM user_data
-		WHERE username = $1;`, [username]);
+		WHERE username = $1`, [username]);
 
 	return rows;
 };
