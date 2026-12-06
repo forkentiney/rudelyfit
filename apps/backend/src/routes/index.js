@@ -2,12 +2,14 @@ const exercise = require('./exercise');
 const user = require('./user');
 const program = require('./program');
 const set = require('./set');
-const signUp = require('./sign-up');
+const register = require('./register');
+const login = require('./login');
 
 module.exports = {
 	exercise,
 	user,
 	program,
 	set,
-	signUp,
+	register,
+	login,
 };

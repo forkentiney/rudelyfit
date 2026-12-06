@@ -1,10 +1,17 @@
 const db = require('./database');
 
-async function getUser(id) {
+async function getUserById(id) {
 	const { rows } = await db.query(`
 		SELECT * FROM user_data
-		WHERE id = ${id};
-	`);
+		WHERE id = $1`, [id]);
+
+	return rows;
+};
+
+async function getUserByUsername(username) {
+	const { rows } = await db.query(`
+		SELECT * FROM user_data
+		WHERE username = $1;`, [username]);
 
 	return rows;
 };
@@ -27,8 +34,7 @@ async function getCategoriesForExercise(exercise) {
 		FROM exercise e
 		INNER JOIN exercise_category ec ON e.id = ec.exercise_id
 		INNER JOIN category c ON ec.category_id = c.id
-		WHERE e.exercise_name = ${exercise};
-	`);
+		WHERE e.exercise_name = $1`, [exercise]);
 
 	return rows;
 };
@@ -47,21 +53,24 @@ async function createUser(username, password, displayName = username) {
 async function createExercise(exercise_name, category) {
 	await db.query(`
 		INSERT INTO exercise (exercise_name)
-		VALUES (${exercise_name});
+		VALUES ($1);
 
 		INSERT INTO exercise_category (exercise_id, category_id)
 		SELECT e.id, c.id
 		FROM exercise e
 		CROSS JOIN category c
-		WHERE e.exercise_name = ${exercise_name}
-		AND c.category_name = ${category}; 
-	`);
+		WHERE e.exercise_name = $1
+		AND c.category_name = $2`, [
+			exercise_name,
+			category,
+		]);
 	console.log(`Exercise ${exercise_name} created.`);
 };
 
 module.exports = {
 	createUser,
-	getUser,
+	getUserByUsername,
+	getUserById,
 	getAllExercisesSortedByCategory,
 	getCategoriesForExercise,
 };

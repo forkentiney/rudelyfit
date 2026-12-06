@@ -1,7 +1,7 @@
 const db = require('../models/queries');
 
-async function getUser(req, res) {
-	const user = await db.getUser(req.params.userId);
+async function getUserById(req, res) {
+	const user = await db.getUserById(req.params.userId);
 	res.json(user);
 };
 
@@ -15,5 +15,5 @@ async function createUser(req, res, next) {
 
 module.exports = {
 	createUser,
-	getUser,
+	getUserById,
 };
