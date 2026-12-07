@@ -7,18 +7,18 @@ const auth = require('../controllers/auth');
 
 const router = Router();
 
-const verifyUser = async (username, password) => {
-	const user = await db.getUserByUsername(username);
-	if (!user) return "User not found";
-	if (user.password !== password) return "Incorrect password";
-	return {
-		id: user.id,
-		username: user.username,
-		displayName: user.display_name,
-		created: user.created,
-		lastUpdate: user.last_update,
-	}
-}
+//const verifyUser = async (username, password) => {
+//	const user = await db.getUserByUsername(username);
+//	if (!user) return "User not found";
+//	if (user.password !== password) return "Incorrect password";
+//	return {
+//		id: user.id,
+//		username: user.username,
+//		displayName: user.display_name,
+//		created: user.created,
+//		lastUpdate: user.last_update,
+//	}
+//}
 
 router.post('/', auth.passport.authenticate('local', { failureMessage: false, session: false, }), function (req, res) {
 	// Need to get user as
