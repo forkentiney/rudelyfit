@@ -2,14 +2,14 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import '../styles/reset.css';
-import App from './App.jsx';
-import SignUp from '../features/sign-up/SignUp.jsx';
-import Login from '../features/login/login.jsx';
+import Home from './Home.jsx';
+import SignUp from '../pages/SignUp.jsx';
+import Login from '../pages/login.jsx';
 
 const router = createBrowserRouter([
 	{
 		path: '/',
-		element: <App />,
+		element: <Home />,
 	},
 	{
 		path: 'sign-up',

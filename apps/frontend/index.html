@@ -5,9 +5,46 @@
     <link rel="icon" type="image/svg+xml" href="" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FTRACK</title>
+		<link rel="stylesheet" href="src/styles/reset.css">
+		<link rel="stylesheet" href="src/styles/App.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+			<header class="flex">
+				<h1>Joshua</h1>
+				<div class="flex centered">
+					<p>timer</p>
+					<img id="avatar" src="" alt="profile of user">
+				</div>
+			</header>
+			<main class="flex column">
+				<h2>Today</h2>
+				<button class="flex column card-button">
+					<h3>Push</h3>
+					<ul>
+						<li>Chest: 6 sets</li>
+						<li>Shoulders: 3 sets</li>
+						<li>Triceps: 9 sets</li>
+					</ul>
+				</button>
+				<h2>This Week</h2>
+				<div class="flex column">
+					<ul class="flex space-around list-reset">
+						<li>Mon.</li>
+						<li>Tue.</li>
+						<li>Wed.</li>
+						<li>Thu.</li>
+						<li>Fri.</li>
+						<li>Sat.</li>
+						<li>Sun.</li>
+					</ul>
+				</div>
+				<button class="flex centered column bottom-button">
+					<p>Log or Start</p>
+					<h3>Workout</h3>
+				</button>
+			</main>
+		</div>
     <script type="module" src="/src/app/main.jsx"></script>
   </body>
 </html>

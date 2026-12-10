@@ -1,10 +1,10 @@
 import { useNavigate } from 'react-router';
 import { useState } from 'react';
-import { useLocalValue } from '../../hooks/useLocalValue';
+import { useLocalValue } from '../hooks/useLocalValue';
 
 const ErrorPopup = ({err}) => {
 	return (
-		<p>{err}</p>
+		<p className="error">{err}</p>
 	);
 };
 
@@ -39,17 +39,17 @@ const Login = () => {
 	};
 
 	return (
-		<main>
+		<main className="flex centered column">
 			<h1>Login</h1>
 			{err ? <ErrorPopup err={err}/> : null}
-			<form onSubmit={handleLogin}>
+			<form onSubmit={handleLogin} id="login-form" className="flex column">
 				<label htmlFor="username">Username</label>
 				<input id="username" name="username" placeholder="username" type="text" />
 
 				<label htmlFor="password">Password</label>
 				<input id="password" name="password" type="password" />
 
-				<button type="submit">Log In</button>
+				<button className="flex centered card-button" type="submit">Login</button>
 			</form>
 		</main>
 	);
