@@ -18,31 +18,14 @@
 				</div>
 			</header>
 			<main class="flex column">
-				<h2>Today</h2>
-				<button class="flex column card-button">
-					<h3>Push</h3>
-					<ul>
-						<li>Chest: 6 sets</li>
-						<li>Shoulders: 3 sets</li>
-						<li>Triceps: 9 sets</li>
-					</ul>
-				</button>
-				<h2>This Week</h2>
-				<div class="flex column">
-					<ul class="flex space-around list-reset">
-						<li>Mon.</li>
-						<li>Tue.</li>
-						<li>Wed.</li>
-						<li>Thu.</li>
-						<li>Fri.</li>
-						<li>Sat.</li>
-						<li>Sun.</li>
-					</ul>
+				<button class="back-button"><img class="icon" src="src/assets/chevron-left.svg"></button>
+				<h2>Exercises</h2>
+				<div id="exercises" class="flex column">
+					<button class="card-button">Back</button>
+					<button class="card-button">Biceps</button>
+					<button class="card-button">Cardio</button>
 				</div>
-				<button class="flex centered column bottom-button">
-					<p>Log or Start</p>
-					<h3>Workout</h3>
-				</button>
+				<button class="bottom-button"><h3>Create New</h3></button>
 			</main>
 		</div>
     <script type="module" src="/src/app/main.jsx"></script>

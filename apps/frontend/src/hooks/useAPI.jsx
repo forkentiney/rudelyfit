@@ -23,8 +23,6 @@ export function useAPI(url, method) {
 			.then((response) => setResult(response))
 			.catch((error) => setError(error))
 			.finally(() => setLoading(false));
-
-		console.log(result);
 	}, []);
 
 	return { result, error, loading };

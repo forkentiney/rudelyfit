@@ -23,7 +23,7 @@
 
 body {
 	background-color: var(--bg-pane);
-	color: var(--text);
+	color: var(--subtext-dark);
 	font-size: 18px;
 	min-height: 100vh;
 }
@@ -41,8 +41,24 @@ main {
 	min-height: 90vh;
 }
 
+h1,
+h2,
+h3 {
+	color: var(--text);
+}
+
 h2 {
 	margin-top: 2em;
+}
+
+aside {
+	position: absolute;
+	padding: 1em;
+	background-color: var(--bg-pane);
+	top: 0;
+	left: 0;
+	width: 100vw;
+	min-height: 100vh;
 }
 
 .error {
@@ -54,7 +70,7 @@ h2 {
 	padding: 0;
 }
 
-#avatar {
+.avatar {
 	width: 50px;
 	margin-left: 12px;
 	aspect-ratio: 1 / 1;
@@ -72,8 +88,17 @@ h2 {
 	align-items: center;
 }
 
+.self-centered {
+	align-self: center;
+}
+
 .space-around {
 	justify-content: space-around;
+	align-items: center;
+}
+
+.space-between {
+	justify-content: space-between;
 	align-items: center;
 }
 
@@ -82,20 +107,40 @@ h2 {
 }
 
 button {
-	background-color: var(--surface-dark);
-	color: var(--subtext-light);
-	border: 2px solid var(--secondary);
+	background-color: transparent;
+	border: none;
+	color: var(--subtext-dark);
+	border-radius: 4px;
 }
+
+.back-button {
+	align-self: flex-start;
+	border-radius: 100%;
+	aspect-ratio: 1 / 1;
+	margin: 8px;
+}
+
 .card-button {
+	border: 1px solid var(--overlay-light);
+	box-shadow: 0 0 2px var(--overlay-light);
+	background-color: var(--pane-dark);
 	text-align: left;
 	align-items: flex-start;
+	margin: 8px 0;
+	padding: 4px 8px;
 }
 
 .bottom-button {
+	border: 1px solid var(--overlay-light);
+	box-shadow: 0 0 2px var(--overlay-light);
+	background-color: var(--pane-dark);
 	margin: auto 0 1em 0;
+	padding: 8px 16px;
 }
 
-#login-form {
+#programs {
+	max-height: 40vh;
+	overflow: scroll;
 }
 
 label + input {

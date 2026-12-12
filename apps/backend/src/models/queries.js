@@ -29,6 +29,26 @@ async function getAllExercisesSortedByCategory(user_id) {
 	return rows;
 };
 
+async function getProgramsByUserID(user_id) {
+	const { rows } = await db.query(`
+		SELECT id, program_name
+		FROM program
+		WHERE user_id = $1
+		ORDER BY program.program_name`, [user_id]);
+
+	return rows;
+};
+
+async function getCategoriesByUserID(user_id) {
+	const { rows } = await db.query(`
+		SELECT id, category_name
+		FROM category
+		WHERE user_id = $1
+		ORDER BY category.category_name`, [user_id]);
+
+	return rows;
+};
+
 async function getCategoriesForExercise(exercise) {
 	const { rows } = await db.query(`
 		SELECT c.category_name
@@ -36,6 +56,19 @@ async function getCategoriesForExercise(exercise) {
 		INNER JOIN exercise_category ec ON e.id = ec.exercise_id
 		INNER JOIN category c ON ec.category_id = c.id
 		WHERE e.exercise_name = $1`, [exercise]);
+
+	return rows;
+};
+
+async function getExercisesInCategory(user_id, category_id) {
+	const { rows } = await db.query(`
+		SELECT e.id, e.exercise_name
+		FROM exercise e
+		INNER JOIN exercise_category ec ON e.id = ec.exercise_id
+		INNER JOIN category c ON ec.category_id = c.id
+		WHERE c.id = $2
+		AND c.user_id = $1
+		ORDER BY e.exercise_name`, [user_id, category_id]);
 
 	return rows;
 };
@@ -62,7 +95,8 @@ async function createExercise(user_id, exercise_name, category) {
 		CROSS JOIN category c
 		WHERE e.exercise_name = $1
 		AND e.user_id = $3
-		AND c.category_name = $2`, [
+		AND c.category_name = $2
+		AND c.user_id = $3`, [
 			exercise_name,
 			category,
 			user_id,
@@ -76,4 +110,7 @@ module.exports = {
 	getUserById,
 	getAllExercisesSortedByCategory,
 	getCategoriesForExercise,
+	getProgramsByUserID,
+	getCategoriesByUserID,
+	getExercisesInCategory,
 };

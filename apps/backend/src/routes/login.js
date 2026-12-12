@@ -24,10 +24,8 @@ router.post('/', auth.passport.authenticate('local', { failureMessage: false, se
 	// Need to get user as
 	// const user = {id: , username: };
 	const user = req.user;
-	console.log(user);
 
 	jwt.sign({user: user}, process.env.JWT_SECRET, (err, token) => {
-		console.log(token);
 		res.json({
 			token: token
 		});
