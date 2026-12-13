@@ -60,15 +60,36 @@ async function getCategoriesForExercise(exercise) {
 	return rows;
 };
 
-async function getExercisesInCategory(user_id, category_id) {
+async function getExercisesInCategory(user_id, category_name) {
 	const { rows } = await db.query(`
 		SELECT e.id, e.exercise_name
 		FROM exercise e
 		INNER JOIN exercise_category ec ON e.id = ec.exercise_id
 		INNER JOIN category c ON ec.category_id = c.id
-		WHERE c.id = $2
+		WHERE c.category_name = $2
 		AND c.user_id = $1
-		ORDER BY e.exercise_name`, [user_id, category_id]);
+		AND e.user_id = $1
+		ORDER BY e.exercise_name`, [user_id, category_name]);
+
+	return rows;
+};
+
+async function getExerciseDetails(user_id, exercise_name) {
+	// NEED TO GET:
+	// exercise_name
+	// categories
+	// type
+	// rest time
+	// units
+	const { rows } = await db.query(`
+		SELECT c.category_name, e.exercise_name
+		FROM exercise e
+		INNER JOIN exercise_category ec
+		ON e.id = ec.exercise_id
+		INNER JOIN category c
+		ON ec.category_id = c.id
+		WHERE e.exercise_name = $2
+		AND e.user_id = $1`, [user_id, exercise_name]);
 
 	return rows;
 };
@@ -113,4 +134,5 @@ module.exports = {
 	getProgramsByUserID,
 	getCategoriesByUserID,
 	getExercisesInCategory,
+	getExerciseDetails,
 };

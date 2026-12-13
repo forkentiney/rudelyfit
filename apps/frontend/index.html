@@ -18,14 +18,48 @@
 				</div>
 			</header>
 			<main class="flex column">
-				<button class="back-button"><img class="icon" src="src/assets/chevron-left.svg"></button>
-				<h2>Exercises</h2>
-				<div id="exercises" class="flex column">
-					<button class="card-button">Back</button>
-					<button class="card-button">Biceps</button>
-					<button class="card-button">Cardio</button>
+				<button class="floating">Edit</button>
+				<nav class="flex space-between">
+					<button class="back-button"><img class="icon" src="src/assets/chevron-left.svg"></button>
+					<button class="history-button">History</button>
+				</nav>
+				<h2 class="flex centered text-centered">Shoulder External Rotation With A Band</h2>
+				<div id="categories" class="flex column">
+					<h2>Categories</h2>
+					<ul class="list-reset">
+						<li>Shoulders</li>
+					</ul>
+					<button class="card-button">Add a category...</button>
 				</div>
-				<button class="bottom-button"><h3>Create New</h3></button>
+				<h2>Type</h2>
+				<p>Weight & Reps</p>
+				<div id="exercise-type" class="flex column">
+					<h3>Change Exercise Type</h3>
+					<button class="card-button">Weights & Reps</button>
+					<button class="card-button">Weights</button>
+					<button class="card-button">Reps</button>
+					<button class="card-button">Distance & Time</button>
+					<button class="card-button">Distance</button>
+					<button class="card-button">Time</button>
+					<button class="card-button">Weight & Distance</button>
+					<button class="card-button">Weight & Time</button>
+					<button class="card-button">New category...</button>
+				</div>
+				<div id="rest-time">
+					<label for="rest-time">Rest Time (in seconds)</label> 
+					<input type="number" />
+				</div>
+				<div id="units" class="flex space-between">
+					<select name="weight">
+						<option value="pounds">Pounds</option>
+						<option value="kilos">Kilograms</option>
+					</select>
+					<select name="distance">
+						<option value="meters">Meters</option>
+						<option  value="kilometers">Kilometers</option>
+						<option  value="miles">Miles</option>
+					</select>
+				</div>
 			</main>
 		</div>
     <script type="module" src="/src/app/main.jsx"></script>

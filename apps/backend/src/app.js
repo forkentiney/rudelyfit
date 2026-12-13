@@ -12,11 +12,11 @@ app.use(cors({
 	credentials: true,
 }));
 app.use(bodyParser.json());
-app.use('/profile', routes.user);
-app.use('/categories', routes.exercise);
-app.use('/register', routes.register);
-app.use('/login', routes.login);
-app.use('/programs', routes.program);
+app.use('/api/profile', routes.user);
+app.use('/api/categories', routes.exercise);
+app.use('/api/register', routes.register);
+app.use('/api/login', routes.login);
+app.use('/api/programs', routes.program);
 //app.use('/sets', routes.set);
 
 app.listen(process.env.PORT, (error) => {

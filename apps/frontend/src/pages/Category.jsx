@@ -7,7 +7,7 @@ export default function Category() {
 	const navigate = useNavigate();
 
 	function editExercise() {
-		navigate('/view/exercise');
+		navigate('/view/exercise/:exerciseID');
 	};
 
 	return (

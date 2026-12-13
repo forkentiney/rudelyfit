@@ -8,6 +8,7 @@ import Login from '../pages/login.jsx';
 import ChooseProgram from '../pages/ChooseProgram.jsx';
 import Category from '../pages/Category.jsx';
 import CategoryExercises from '../pages/CategoryExercises.jsx';
+import Exercise from '../pages/Exercise.jsx';
 
 const router = createBrowserRouter([
 	{
@@ -27,13 +28,17 @@ const router = createBrowserRouter([
 		element: <ChooseProgram />
 	},
 	{
+		path: 'category/:categoryName/:exerciseName',
+		element: <Exercise />
+	},
+	{
+		path: 'category/:categoryName',
+		element: <CategoryExercises />
+	},
+	{
 		path: 'category',
 		element: <Category />
 	},
-	{
-		path: 'category/:categoryID',
-		element: <CategoryExercises />
-	}
 ]);
 
 createRoot(document.getElementById('root')).render(

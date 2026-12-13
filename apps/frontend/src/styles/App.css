@@ -47,6 +47,10 @@ h3 {
 	color: var(--text);
 }
 
+.text-centered {
+	text-align: center;
+}
+
 h2 {
 	margin-top: 2em;
 }
@@ -120,6 +124,19 @@ button {
 	margin: 8px;
 }
 
+.floating {
+	position: fixed;
+	bottom: 1em;
+	left: 1em;
+	right: 1em;
+	background-color: var(--surface-dark);
+	border: 1px solid var(--overlay-light);
+	box-shadow: 0 0 4px var(--overlay-light);
+	padding: 4px 8px;
+	width: 8ch;
+	font-weight: 600;
+}
+
 .card-button {
 	border: 1px solid var(--overlay-light);
 	box-shadow: 0 0 2px var(--overlay-light);
@@ -141,6 +158,19 @@ button {
 #programs {
 	max-height: 40vh;
 	overflow: scroll;
+}
+
+#exercise-type {
+	background-color: var(--surface-dark);
+	padding: 1em;
+	position: absolute;
+	top: 50%;
+	left: 1em;
+	right: 1em;
+	transform: translateY(-50%);
+	border-radius: 6px;
+	border: 1px solid var(--overlay-light);
+	box-shadow: 4px 4px 16px black;
 }
 
 label + input {
