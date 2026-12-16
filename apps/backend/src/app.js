@@ -17,8 +17,8 @@ app.use('/api/exercises', routes.exercises);
 app.use('/api/categories', routes.categories);
 app.use('/api/register', routes.register);
 app.use('/api/login', routes.login);
-app.use('/api/programs', routes.program);
-app.use('/api/sets', routes.set);
+app.use('/api/programs', routes.programs);
+app.use('/api/sets', routes.sets);
 
 app.listen(process.env.PORT, (error) => {
 	if (error) throw error;
