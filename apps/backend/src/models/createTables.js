@@ -14,78 +14,87 @@ CREATE TABLE IF NOT EXISTS user_data (
 
 CREATE TABLE IF NOT EXISTS program (
 	id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-	user_id INTEGER REFERENCES user_data (id),
-	program_name VARCHAR ( 255 ) NOT NULL,
+	user_id INTEGER REFERENCES user_data (id) ON DELETE CASCADE,
+	name VARCHAR ( 255 ) NOT NULL,
 	created DATE NOT NULL DEFAULT CURRENT_DATE,
-	last_update DATE NOT NULL DEFAULT CURRENT_DATE
+	last_update DATE NOT NULL DEFAULT CURRENT_DATE,
+	UNIQUE (user_id, name)
 );
 
 CREATE TABLE IF NOT EXISTS exercise (
 	id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-	user_id INTEGER REFERENCES user_data (id),
-	exercise_name VARCHAR ( 255 ) NOT NULL,
+	user_id INTEGER REFERENCES user_data (id) ON DELETE CASCADE,
+	name VARCHAR ( 255 ) NOT NULL,
+	type VARCHAR ( 255 ),
 	description VARCHAR ( 255 ),
-	equipment VARCHAR ( 255 ),
 	created DATE NOT NULL DEFAULT CURRENT_DATE,
-	last_update DATE NOT NULL DEFAULT CURRENT_DATE
+	last_update DATE NOT NULL DEFAULT CURRENT_DATE,
+	UNIQUE (user_id, name)
 );
 
 CREATE TABLE IF NOT EXISTS set (
 	id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-	user_id INTEGER REFERENCES user_data (id),
-	program_id INTEGER REFERENCES program (id),
-	exercise_id INTEGER REFERENCES exercise (id),
-	weight INTEGER,
-	reps INTEGER,
-	duration INTEGER,
-	distance INTEGER,
-	speed INTEGER,
+	user_id INTEGER REFERENCES user_data (id) ON DELETE CASCADE,
+	program_id INTEGER REFERENCES program (id) ON DELETE CASCADE,
+	exercise_id INTEGER REFERENCES exercise (id) ON DELETE CASCADE,
+	weight REAL,
+	reps REAL,
+	duration REAL,
+	distance REAL,
+	speed REAL,
 	created DATE NOT NULL DEFAULT CURRENT_DATE,
 	last_update DATE NOT NULL DEFAULT CURRENT_DATE
 );
 
 CREATE TABLE IF NOT EXISTS category (
 	id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-	user_id INTEGER REFERENCES user_data (id),
-	category_name VARCHAR ( 255 ) NOT NULL,
+	user_id INTEGER REFERENCES user_data (id) ON DELETE CASCADE,
+	name VARCHAR ( 255 ) NOT NULL,
 	created DATE NOT NULL DEFAULT CURRENT_DATE,
-	last_update DATE NOT NULL DEFAULT CURRENT_DATE
+	last_update DATE NOT NULL DEFAULT CURRENT_DATE,
+	UNIQUE (user_id, name)
 );
 
 CREATE TABLE IF NOT EXISTS exercise_category (
 	id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-	exercise_id INTEGER REFERENCES exercise (id),
-	category_id INTEGER REFERENCES category (id)
+	exercise_id INTEGER REFERENCES exercise (id) ON DELETE CASCADE,
+	category_id INTEGER REFERENCES category (id) ON DELETE CASCADE,
+	UNIQUE (exercise_id, category_id)
 );
 `;
 
+// Tables currently populated with user_id of first user.
+// This will change in future. 
 const populateTables = `
-INSERT INTO exercise (exercise_name)
-VALUES 
-	('Shoulder External Rotation'), 
-	('Flat Dumbbell Bench Press'), 
-	('Dumbbell Row'), 
-	('Lateral Dumbbell Raise'), 
-	('Lat Pulldown'), 
-	('Cable Push Down (single arm)'), 
-	('Dumbbell Curl'), 
-	('Inclined Treadmill'), 
-	('Romanian Deadlift'), 
-	('Barbell Squat'), 
-	('Bulgarian Split Squat'), 
-	('Single-leg Hip Thrusts'), 
-	('Standing Calf Raise');
+INSERT INTO user_data (username, display_name, password)
+VALUES ('jseverud', 'Joshua', '123456');
 
-INSERT INTO category (category_name)
+INSERT INTO exercise (user_id, name)
 VALUES 
-	('Shoulders'),
-	('Chest'),
-	('Back'),
-	('Triceps'),
-	('Biceps'),
-	('Cardio'),
-	('Legs'),
-	('Core');
+	(1, 'shoulder_external_rotation'), 
+	(1, 'flat_dumbbell_bench_press'), 
+	(1, 'dumbbell_row'), 
+	(1, 'lateral_dumbbell_raise'), 
+	(1, 'lat_pulldown'), 
+	(1, 'cable_push_down_(single_arm)'), 
+	(1, 'dumbbell_curl'), 
+	(1, 'inclined_treadmill'), 
+	(1, 'romanian_deadlift'), 
+	(1, 'barbell_squat'), 
+	(1, 'bulgarian_split_squat'), 
+	(1, 'single-leg_hip_thrusts'), 
+	(1, 'standing_calf_raise');
+
+INSERT INTO category (user_id, name)
+VALUES 
+	(1, 'shoulders'),
+	(1, 'chest'),
+	(1, 'back'),
+	(1, 'triceps'),
+	(1, 'biceps'),
+	(1, 'cardio'),
+	(1, 'legs'),
+	(1, 'core');
 
 INSERT INTO exercise_category (exercise_id, category_id)
 VALUES

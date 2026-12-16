@@ -12,25 +12,13 @@ router.get('/', auth.verifyToken, (req, res) => {
 			res.sendStatus(403);
 		} else {
 			const user_id = authData.user.id;
-			const categories = await db.getCategoriesByUserID(user_id);
-			res.json(categories);
-		};
-	});
-});
-
-router.get('/:categoryName', auth.verifyToken, (req, res) => {
-	jwt.verify(req.token, process.env.JWT_SECRET, async (err, authData) => {
-		if (err) {
-			res.sendStatus(403);
-		} else {
-			const user_id = authData.user.id;
-			const exercises = await db.getExercisesInCategory(user_id, req.params.categoryName);
+			const exercises = await db.getExercisesByUserID(user_id);
 			res.json(exercises);
 		};
 	});
 });
 
-router.get('/:categoryName/:exerciseName', auth.verifyToken, (req, res) => {
+router.get('/:exerciseName', auth.verifyToken, (req, res) => {
 	jwt.verify(req.token, process.env.JWT_SECRET, async (err, authData) => {
 		if (err) {
 			res.sendStatus(403);
@@ -38,6 +26,38 @@ router.get('/:categoryName/:exerciseName', auth.verifyToken, (req, res) => {
 			const user_id = authData.user.id;
 			const exerciseDetails = await db.getExerciseDetails(user_id, req.params.exerciseName);
 			res.json(exerciseDetails);
+		};
+	});
+});
+
+router.post('/new', auth.verifyToken, (req, res) => {
+	jwt.verify(req.token, process.env.JWT_SECRET, async (err, authData) => {
+		if (err) {
+			res.sendStatus(403);
+		} else {
+			const user_id = authData.user.id;
+			try {
+				await db.createExercise(user_id, req.body.name, req.body.category);
+				res.sendStatus(200);
+			} catch (error) {
+				res.sendStatus(500);
+			}
+		};
+	});
+});
+
+router.post('/delete/:exerciseName', auth.verifyToken, (req, res) => {
+	jwt.verify(req.token, process.env.JWT_SECRET, async (err, authData) => {
+		if (err) {
+			res.sendStatus(403);
+		} else {
+			const user_id = authData.user.id;
+			try {
+				await db.deleteExerciseByName(user_id, req.params.exerciseName);
+				res.sendStatus(200);
+			} catch (error) {
+				res.sendStatus(500);
+			}
 		};
 	});
 });

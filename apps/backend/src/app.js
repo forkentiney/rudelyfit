@@ -8,16 +8,17 @@ const db = require('./models/queries');
 const app = express();
 
 app.use(cors({
-	origin: 'http://localhost:5173',
+	origin: '*',
 	credentials: true,
 }));
 app.use(bodyParser.json());
 app.use('/api/profile', routes.user);
-app.use('/api/categories', routes.exercise);
+app.use('/api/exercises', routes.exercises);
+app.use('/api/categories', routes.categories);
 app.use('/api/register', routes.register);
 app.use('/api/login', routes.login);
 app.use('/api/programs', routes.program);
-//app.use('/sets', routes.set);
+app.use('/api/sets', routes.set);
 
 app.listen(process.env.PORT, (error) => {
 	if (error) throw error;
